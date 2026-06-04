@@ -1,0 +1,65 @@
+\documentclass[a4paper]{exam}
+
+\usepackage{amsmath,amssymb, amsthm}
+\usepackage[a4paper]{geometry}
+\usepackage{hyperref}
+\usepackage{mdframed}
+
+\title{Weekly Challenge 12: Closure of Decidable Languages}
+\author{CS 212 Nature of Computation\\Habib University\\Fall 2023}
+\date{Abdullah Junejo (07154)}
+
+\theoremstyle{theorem}
+\newtheorem{theorem}{Theorem}
+
+\theoremstyle{claim}
+\newtheorem{claim}{Claim}
+
+\qformat{{\large\bf \thequestion. \thequestiontitle}\hfill}
+\boxedpoints
+
+\printanswers
+
+\begin{document}
+\maketitle
+
+\begin{questions}
+
+\titledquestion{Put Together}
+
+  The \textit{put-together} operation, $f$, is defined on strings, $u=u_1u_2\ldots u_m$ and $v=v_1v_2\ldots v_n$, and extended to languages, $L_1$ and $L_2$, over an alphabet, $\Sigma$, as follows.
+  \begin{align*}
+    f(u,v) & = u_1u_2\ldots u_mv_1v_2\ldots v_n\\
+    f(L_1, L_2) & = \{ f(u,v) \mid u\in L_1, v\in L_2 \}.
+  \end{align*}
+  
+  Prove or disprove the following claim.
+   \begin{claim}
+     The class of decidable languages is closed under the put-together operation.
+   \end{claim}
+   \begin{solution}  \\
+Let $L_1 \land L_2  \in $ decidable languages. $\exists$ Turing Machines $M_1 \land M_2$ that decide $L_1 \land L_2$, respectively.
+From the looks of it, the described operation: $f(L_1, L_2)$ creates a language $L$ of all strings formed by concatenating a string from $L_1$ with a string from $L_2$.
+Now, Let us Define a Turing Machine $M$ to decide $L = f(L_1, L_2)$.
+\begin{enumerate}
+    \item Operation of $M$:
+    \begin{enumerate}
+        \item Input: Receive an input string $w$.
+        \item Splitting: Non-deterministically split $w$ into all possible pairs $(u, v)$ $|$ $w = uv$.
+        \item Checking: For any split $(M_1$ accept $u)$ $\land$ $(M_2$ accept $v)\implies$ $(M$ accept $w)$.
+        \item Decision: No split leads to both $M_1 \land M_2$ accepting $\implies$ $M$ rejects $w$.
+        \item Halting: Since $M_1 \land M_2$ halt on every input, $M$ will also halt on every input, making it a decider.
+    \end{enumerate}
+\end{enumerate}
+
+    Conclusively, $M$ decides whether a string belongs to $L$ or not, $L$ is decidable. Therefore, the class of decidable languages is closed under the put-together operation. QED.
+   \end{solution}
+   
+  
+\end{questions}
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:

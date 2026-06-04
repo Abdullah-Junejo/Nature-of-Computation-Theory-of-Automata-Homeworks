@@ -1,0 +1,99 @@
+\documentclass[a4paper]{exam}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=1in,right=1in,top=1in,bottom=1in]{geometry} % Adjust the values as needed
+\usepackage{hyperref}
+\usepackage{mdframed}
+
+
+\title{Weekly Challenge 04: Regular Expressions}
+\author{CS 212 Nature of Computation\\Habib University\\Fall 2023}
+\date{By: Abdullah Junejo (07154)}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\theoremstyle{claim}
+\newtheorem{claim}{Claim}
+
+\qformat{{\large\bf \thequestion. \thequestiontitle}\hfill}
+\boxedpoints
+
+
+%%%%%%%% Uncomment to include your solution.
+\printanswers
+
+\begin{document}
+\maketitle
+
+\begin{questions}
+
+\titledquestion{Closures}
+
+  Given a language, $L$, and the definitions below, prove or disprove the given claim.
+
+  \begin{definition}[Kleene closure]
+    $L^*=\{ u_1u_2u_3\ldots u_n \mid each u_i\in L, n\ge 0\}$
+  \end{definition}
+  \begin{definition}[Positive closure]
+    $L^+=\{ u_1u_2u_3\ldots u_n \mid each u_i\in L, n\ge 1\}$
+  \end{definition}
+
+  \begin{claim}
+    $(L^+)^*=(L^*)^+$
+  \end{claim}  
+
+  \begin{solution}
+    To prove Claim 1: $(L^+)^*=(L^*)^+$, We need to show that it satisfies the definition of set equality:
+
+\[
+\forall i \, (wi \in (L^+)^* \iff wi \in (L^*)^+)
+\]
+
+Alternatively, we can express it as:
+
+\[
+((L^+)^* = (L^*)^+) \Rightarrow ((L^+)^* \subseteq (L^*)^+ \land (L^*)^+ \subseteq (L^+)^*)
+\]
+\[
+\implies (L^+)^* \cap (L^*)^+  = (L^+)^* = (L^*)^+ (Indempotent)
+\]
+
+Using Direct Proof Technique (proving the consequent and assuming the antecedent is true):
+
+\begin{enumerate}
+
+\item For the first part of the consequent:
+
+Suppose an arbitrary string $w$ $\therefore$ $w \in (L^+)^*$. 
+
+A string $w$ in $(L^+)^*$ is a concatenation of any string with any string any number of times from the positive closure of L: $L^+$. According to the definition of the Kleene closure $L^*$, $w$ also includes the empty string $\epsilon$. This implies that $w$ is a result of concatenation with any number of strings from $L^+$ and can even be the empty string: $w = w_1w_2 \ldots w_n$ where $w_i \in L^+$, $n \geq 0$. Let's take a character $w_i$, and it obviously belongs to $(L^*)^+$. Because even after applying the positive closure on top of the Kleene closure, it does not remove the empty character $\epsilon$ from the resulting language.
+
+Why?
+
+\begin{itemize}
+    \item Kleene Closure ($L^*$): All possible concatenations of zero or more strings from $L$. This means it includes the empty string $\epsilon$.
+    \item Positive Closure of L: ($L^+$): All possible concatenations of one or more strings from $L$. It does not include the empty string $\epsilon$.
+\end{itemize}
+
+Since the Kleene closure allows for zero-length concatenations (i.e., the empty string $\epsilon$), applying the positive closure on top of it does not remove the possibility of having the empty string $\epsilon$ in the resulting language. In fact, $\epsilon$ will still be a part of the language. Therefore, $\forall i \, w_i \in (L^+)^*$ $\land$ $w = w_1w_2w_3 \ldots w_n \in (L^*)^+$, since Positive Closure will be a concatenation of all strings from $L^*$, and this also includes $\epsilon$ since $\epsilon \in L^*$. Thus, we have proved that $(L^+)^* \subseteq (L^*)^+$.
+
+\item For the second part of the consequent:
+
+Suppose an arbitrary string $w$. Therefore, $w \in (L^*)^+$.
+
+This means that $w$ is a concatenation of one or more strings from $L^*$. Here the Kleene closure $L^*$ already includes $\epsilon$. If $w_i \neq \epsilon$, then $w_i \in L^+$. However, applying the Kleene closure on $L^+$, $\epsilon$ will also become its member: $w_i \in (L^+)^*$ without any restraints. Therefore, $\forall i \, w_i \in (L^*)^+$ $\land$ $w = w_1w_2w_3 \ldots w_n \in (L^+)^*$ .
+
+\end{enumerate}
+
+Having demonstrated $(L^+)^* \subseteq (L^*)^+$ and $(L^*)^+ \subseteq (L^+)^*$. Therefore, $(L^+)^* = (L^*)^+$. The proof appears to be quite of redundant nature due to the nature of question. What happens simply is double closure applies concatenation of any string with any string twice. The difference is whether it should include empty character or not. However, the order in which empty character is introduced to the resulting language does not matter. In the end, it will be the same resulting language regardless so the operation is associative in nature. QED.
+
+  \end{solution}
+  
+\end{questions}
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:

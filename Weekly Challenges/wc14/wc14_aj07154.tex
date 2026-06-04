@@ -1,0 +1,55 @@
+\documentclass[a4paper]{exam}
+
+\usepackage{amsmath,amssymb, amsthm}
+\usepackage[a4paper]{geometry}
+\usepackage{hyperref}
+
+\theoremstyle{theorem}
+\newtheorem{theorem}{Theorem}
+
+\theoremstyle{claim}
+\newtheorem{claim}{Claim}
+
+\qformat{{\large\bf \thequestion. \thequestiontitle}\hfill}
+\boxedpoints
+
+\title{Weekly Challenge 14: Decidability}
+\author{CS 212 Nature of Computation\\Habib University\\Fall 2023}
+\date{Abdullah Junejo (07154)}
+
+\printanswers
+\begin{document}
+\maketitle
+
+\begin{questions}
+
+\titledquestion{Deciding Primes}
+
+  Show that a language, $A$, is decidable iff $A \le_m PRIMES$, where $PRIMES$ is the set of all prime numbers.
+  \begin{solution}
+    To prove, $Decidability(A) \leftrightarrow A \leq_m PRIMES$ we must work for both sides of Biconditional/Double Implication.:
+
+    \textbf{Side 1: $A$ is decidable $\implies$ $A \leq_m PRIMES$.}
+
+    Assume the antecedant to be True ($A$ is decidable). Therefore, $\exists$ Turing Machine $M$ that decides $A$. We define a reduction function $f$ $|$ for any string $w$: \\ ($M$ accepts $w \implies f(w)$ is prime number)$\land$($M$ rejects $w \implies f(w)$ is composite number). This function effectively reduces $A$ to $PRIMES$ since the decidability of $w \in A$ is translated into checking whether $f(w)$ is a prime number.
+
+    \textbf{Extra: Check for Contradiction/Fallacy in Function definition:}
+\begin{itemize}
+  \item It might seem that the statement \((M \text{ accepts } w \implies f(w) \text{ is a prime number}) \land (M \text{ rejects } w \implies f(w) \text{ is a composite number})\) is a contradiction, resembling a \( p \land p' \) structure. However, this is not the case.
+  \item The logical structure here is more akin to \( (p \implies q) \land (\neg p \implies r) \).
+\end{itemize}
+
+    \textbf{Side 2: $A \leq_m PRIMES$ $\implies$ $A$ is decidable.}
+
+    Now we assume this as the antecedent and suppose that its true: $A \leq_m PRIMES$. We can decide $A$ by computing $f(w)$ for any string $w$ and checking whether $f(w)$ is in $PRIMES$. Since $PRIMES$ is decidable, this process decides $A$. \\ $f(w)$ is a prime$\implies w$ is in $A$ ($w$ is not in $A$ otherwise)
+    Hence Proved. QED
+  \end{solution}
+\end{questions}
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:
+
+

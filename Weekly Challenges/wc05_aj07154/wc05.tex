@@ -1,0 +1,64 @@
+\documentclass[a4paper]{exam}
+
+\usepackage{amsmath,amssymb, amsthm}
+\usepackage[a4paper]{geometry}
+\usepackage{hyperref}
+\usepackage{mdframed}
+
+\title{Weekly Challenge 05: Regularity}
+\author{CS 212 Nature of Computation\\Habib University\\Fall 2023}
+\date{By: Abdullah Junejo (07154)}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\theoremstyle{claim}
+\newtheorem{claim}{Claim}
+
+\qformat{{\large\bf \thequestion. \thequestiontitle}\hfill}
+\boxedpoints
+
+
+%%%%%%%% Uncomment to include your solution.
+\printanswers
+
+\begin{document}
+\maketitle
+
+\begin{questions}
+
+\titledquestion{Regular?}
+
+  Prove or disprove the following claim.
+  \begin{claim}
+    The language, $L = \{ w^iw^j \mid w\in\{0,1\}^*, 0 < i \le j \}$, is regular.
+  \end{claim}
+
+  \begin{solution}
+    To disprove the regularity of \( L \), we will use the pumping lemma to come up with a contradiction.
+
+
+Consider a string \( S = 0^p1^p0^p1^p = xyz \). According to the pumping lemma, let p be the pumping length and then we must first divide the string \( s \) into three parts, in this case i am dividing into: \( x = 0^{k-f} \), \( y = 0^f \), and \( z = 0^{p-k}1^p0^p1^p \), where \( 0 \leq k \leq p \land 0 \leq f \leq k \).
+Therefore, $xy = 0^{k-f+f} = 0^k$
+Now, let's pump y:
+
+\[
+xyyz = 0^k0^f0^{p-k}1^p0^p1^p
+\]
+\[
+xy^2z= 0^{p+f}1^p0^p1^p
+\]
+
+We can clearly see that \( xy^2z \) is not in L, which is a contradiction.
+
+Therefore, the language \( L \) is not regular.
+
+  \end{solution}
+  
+\end{questions}
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:

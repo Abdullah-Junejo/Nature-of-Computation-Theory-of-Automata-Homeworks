@@ -1,0 +1,60 @@
+\documentclass[a4paper]{exam}
+
+\usepackage{amsmath,amssymb, amsthm}
+\usepackage[a4paper]{geometry}
+\usepackage{hyperref}
+\usepackage{mdframed}
+
+\title{Weekly Challenge 06: Context-Free Languages}
+\author{CS 212 Nature of Computation\\Habib University\\Fall 2023}
+\date{By: Abdullah Junejo (07154)}
+
+\theoremstyle{theorem}
+\newtheorem{theorem}{Theorem}
+
+\theoremstyle{claim}
+\newtheorem{claim}{Claim}
+
+\qformat{{\large\bf \thequestion. \thequestiontitle}\hfill}
+\boxedpoints
+
+% \usepackage{draftwatermark}
+% \SetWatermarkText{Sample Solution}
+% \SetWatermarkScale{3}
+\printanswers
+
+\begin{document}
+\maketitle
+
+\begin{questions}
+
+\titledquestion{Closure}
+
+  Given the following theorem, prove or disprove the given claim.
+
+  \begin{theorem}
+    The class of context-free languages is not closed under intersection.
+  \end{theorem}
+  \begin{claim}
+    The class of context-free languages is not closed under complementation.
+  \end{claim}
+
+  \begin{solution}
+    Going by Theorem 1, let \(L_1\) and \(L_2\) be two context free languages. To prove whether the class of CFL is closed or not under complemenntation, we will assume it does and try to come up with a contradiction. If we do, we would have proven the claim 1 otherwise we will look for another way. Since the class of context-free languages is closed under union, we can say:
+    \[ \bar{L_1} \cup \bar{L_2} \] is context-free$.^1$ Now, using De Morgan's law:
+    \[ \bar{L_1} \cup \bar{L_2} \leftrightarrow \overline{L_1 \cap L_2}  \]
+    
+    If \( \bar{L_1} \cup \bar{L_2} \) were actually context-free then \( \overline{L_1 \cap L_2} \) should also be context-free (Equivalency by DeMorgan's Law). We assumed The class of CFL to be closed under complementation, then \( L_1 \cap L_2 \) should also be context-free yet this defies the stated Theorem 1. Hence, our assumption was far fetched and is a contradiction to theorem 1, which proves Claim 1. CFL are also not closed under complementation. QED.
+  \end{solution}
+  
+\end{questions}
+\textbf{References:}
+\begin{enumerate}
+    \item \href{https://www.tutorialspoint.com/prove-that-cfl-is-closed-under-union-and-star-but-not-under-intersection}{Prove that CFL is closed under union and star but not under intersection.} TutorialsPoint.
+\end{enumerate}
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:

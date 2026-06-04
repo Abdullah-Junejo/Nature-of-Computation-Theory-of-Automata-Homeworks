@@ -1,0 +1,51 @@
+\documentclass[a4paper]{exam}
+
+\usepackage{amsmath,amssymb, amsthm}
+\usepackage[a4paper]{geometry}
+\usepackage{hyperref}
+
+\theoremstyle{theorem}
+\newtheorem{theorem}{Theorem}
+
+\theoremstyle{claim}
+\newtheorem{claim}{Claim}
+
+\printanswers
+
+\qformat{{\large\bf \thequestion. \thequestiontitle}\hfill}
+\boxedpoints
+
+\title{Weekly Challenge 15: Complexity Classes}
+\author{CS 212 Nature of Computation\\Habib University\\Fall 2023}
+\date{Abdullah Junejo (07154)}
+
+\begin{document}
+\maketitle
+
+\begin{questions}
+
+\titledquestion{Checking Primality}
+
+  Explain succinctly why the language recognized by the following Turing machine, $M$, does not belong to P. Assume the input to be a binary representation of a number.
+  
+  $M$ = On input $n$:
+  \begin{enumerate}
+  \item Check if $2$ divides $n$, if so \textit{reject}.
+  \item Repeat Step 1 for all numbers less than $n$. That is, check if $3$ divides $n$. If so \textit{reject}, otherwise check if $4$ divides $n$, if so \textit{reject}, and so on.
+  \item If all numbers less than $n$ have been checked, \textit{accept}.
+  \end{enumerate}
+\end{questions}
+\begin{solution}
+    We analyze a Turing machine $M$ that tests for primality by checking divisibility for all numbers less than a given number $n$. Let $k$ represent the length of the binary representation of $n$. The machine performs $n-2$ division operations, where each operation takes up to $i$ steps for numbers represented in $k$ bits.
+    The time complexity of $M$ is therefore at least $i \cdot (n - 2)$. Considering that $n$ is on the order of $2^i$, the total number of operations simplifies to $i \cdot (2^i - 2)$. With increasing $i$, the $2^i$ term expands exponentially, rendering the constant $2$ negligible and leading to a complexity of $O(i \cdot 2^i)$.
+    A language is in class P if there exists a deterministic Turing machine that decides membership in polynomial time relative to the size of the input. The time complexity of $M$, being $O(i \cdot 2^i)$, is not polynomial with respect to $i$. This exponential time complexity, far exceeding any polynomial function of the input size, demonstrates that the language recognized by $M$—comprising all prime numbers—is not in P.
+    This is further reinforced by the brute-force nature of the algorithm and the exponential increase in runtime with respect to the binary length of $n$. While polynomial-time primality tests exist, the procedure utilized by $M$ is inherently inefficient and exemplifies the significant distinction between problems solvable in polynomial time and those requiring exponential time.
+    
+\end{solution}
+    
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:

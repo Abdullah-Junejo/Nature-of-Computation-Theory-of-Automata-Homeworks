@@ -1,0 +1,55 @@
+\documentclass[a4paper]{exam}
+\usepackage{amsmath,amssymb, amsthm}
+\usepackage[a4paper]{geometry}
+\usepackage{hyperref}
+\qformat{{\large\bf \thequestion. \thequestiontitle}\hfill}
+\boxedpoints
+
+\title{Weekly Challenge 13: Decidability}
+\author{CS 212 Nature of Computation\\Habib University\\Fall 2023}
+\date{Abdullah Junejo (07154)}
+
+\begin{document}
+\maketitle
+\printanswers
+\begin{questions}
+
+\titledquestion{Bit flip}
+
+  Given $\Sigma=\{0,1\}$, consider the function, $f$, defined over a character, $a$, and extended to a string, $u=u_1u_2u_3\ldots u_n$, as follows.
+  \begin{align*}
+    f(a) & =
+           \begin{cases}
+             0 & a = 1\\
+             1 & a = 0\\
+           \end{cases}\\
+    f(u) & = f(u_1)f(u_2)f(u_3)\ldots f(u_n)
+  \end{align*}
+
+  Assuming the results in Chapter 4, prove or disprove that the following language is decidable.
+\[
+  S = \{\langle M\rangle \mid M\text{ is a DFA},  u\in L(M) \implies f(u)\in L(M)\}.
+\]
+
+\end{questions}
+
+\begin{solution}
+  To show that \( S \) is decidable, we construct a Turing machine \( T \) that decides \( S \). The machine \( T \) takes as input a DFA \( M \) and operates as follows:
+
+  \begin{enumerate}
+      \item Construct a complementary DFA \( M' \) such that \( L(M') = \overline{L(M)} \). This is possible because the class of regular languages is closed under complementation.
+      \item For an input string \( u \), modify \( M' \) to create a new DFA \( M'' \) which accepts \( f(u) \) whenever \( M \) accepts \( u \). This is done by adjusting the transition functions of \( M' \) to reflect the bit-flip operation of \( f \).
+      (\( M'' \) is strategically constructed to enable simultaneous verification of a string's acceptance by \( M \) and its bit-flipped version by \( M'' \), which is essential for deciding whether \( M \) belongs to \( S \).) This is similar to double negation law in Discrete Maths.
+      \item Lastly, we run both \( M \) and \( M'' \) on \( u \). If both accept \( u \), then \( T \) accepts \( \langle M\rangle \); otherwise, \( T \) rejects.
+  \end{enumerate}
+  
+  Since \( T \) halts on all inputs and correctly decides the membership of DFAs in \( S \), we conclude that \( S \) is decidable.
+    
+\end{solution}
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:
+

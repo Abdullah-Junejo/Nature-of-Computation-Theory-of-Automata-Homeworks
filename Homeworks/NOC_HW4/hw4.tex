@@ -1,0 +1,136 @@
+\documentclass[addpoints,a4paper]{exam}
+\usepackage{amsmath}
+\usepackage[a4paper]{geometry}
+\usepackage{hyperref}
+\usepackage{mdframed}
+
+% Header and footer.
+\pagestyle{headandfoot}
+\runningheadrule
+\runningfootrule
+\runningheader{CS 212}{HW 4: Time Complexity}{Fall 2023}
+\runningfooter{}{Page \thepage\ of \numpages}{}
+\firstpageheader{}{}{}
+\boxedpoints
+
+\title{CS 212 Nature of Computation\\ Homework 4: Time Complexity}
+\author{Abdullah Junejo (07154) $\land$ Owais Waheed (07611)}
+\date{Habib University \\ Fall 2023}
+\printanswers
+\begin{document}
+\maketitle
+
+\begin{questions}
+
+\question
+  \begin{parts}
+  \part[15] Show that the language:\\ $ALL_{DFA} =\{ A \mid A \text{ is a DFA and } L(A)= \Sigma^*\}$, is in P.
+  \begin{solution}
+    %Question 1a
+    Construct a decider, $M$, for $ALL_{DFA}$.\\
+    On input $\langle A \rangle$, where $A$ is a DFA, $M$ operates as follows:
+    \begin{enumerate}
+        \item Mark the starting state of $A$.
+        \item Repeat until no new states are marked:
+        \begin{enumerate}
+            \item Mark any state that is reachable from any marked state.
+        \end{enumerate}
+        \item Check if all states in $A$ are both marked and accepting. 
+        \item If all states are marked and accepting, \textit{accept}; otherwise, \textit{reject}.
+    \end{enumerate}
+    Steps 1 and 4 take constant time: $O(1)$. \\ The loop (Steps 2 and 3) operates in $O(n)$ time, where $n$ is the number of states in $A$. The total time complexity is $O(n+1)$. We ignore $1$ for its negligbble impact so it is $O(n)$ (polynomial in the size of $A$).\\
+    Since $M$ decides $ALL_{DFA}$ in polynomial time, $ALL_{DFA}$ is in P.
+  \end{solution}
+  \part[15] Argue why the following is a valid or invalid approach to show that: \\ $ALL_{NFA}\in$ P.
+    On input $N$ (where $N$ is an NFA),
+    \begin{enumerate}
+    \item Convert $N$ to a DFA, $D$, using the conversion algorithm studied in the course.
+    \item If the polynomial time decider for $ALL_{DFA}$ accepts $D$, \textit{accept}; else \textit{reject}.
+    \end{enumerate}
+    \begin{solution}
+        %Question 1b
+    The approach to show that \( ALL_{NFA} \) is in P is flawed due to the exponential increase in the number of states during the conversion from NFA to DFA. \\ \textbf{In step 1:} Converting an NFA \( N \) with \( n \) states to a DFA \( D \) results in potentially \( 2^n \) states. Running the decider \( M \) (from part (a)) on \( D \) would then require iterating over \( 2^n \) states. 
+    \\ Conclusively, this leads to a time complexity of \( O(2^n) \), which is exponential! Therefore, this approach is invalid for proving \( ALL_{NFA} \) $\in$ P, as it decision process is not polynomial time.
+    \end{solution}
+\end{parts}
+
+\question[20] Show that the class NP is closed under concatenation.
+\begin{solution}
+     \\
+    To prove by construction, assume we have 2 languages: \( L_1 \) and \( L_2 \) \\ 
+    \textbf{(P.S: NTM is short for Non-deterministic Turing Machine)} \\
+    \( L_1 \) $\land$ \( L_2 \) $\in$ NP $\implies \exists$ NTM \\ 
+    \textbf{Existential Instantiation:} \( NTM_1 \), \( NTM_2\) \\
+    \( NTM_1 \) $\land$ \( NTM_2 \) would decide \( L_1 \) $\land$ \( L_2 \) respectively, in polynomial time.
+
+Hence, we construct a \( NTM_3 \) that decides the concatenated language \( L_1L_2 \) as follows:
+\begin{enumerate}
+    \item Given an input string \( w \), \( NTM_3 \) non-deterministically guesses a partition of \( w \) into two substrings \( x \) and \( y \).
+    \item \( NTM_3 \) runs \( NTM_1 \) on \( x \). \( NTM_1 \) rejects $\implies$ \( NTM_3 \) rejects.
+    \item \( NTM_3 \) runs \( NTM_2 \) on \( y \). \( NTM_2 \) accepts $\implies$ \( NTM_3 \) accepts. Else, \( NTM_3 \) rejects.
+\end{enumerate}
+
+Conclusively, both \( NTM_1 \) and \( NTM_2 \) are polynomial time machines, and the non-deterministic guessing of the partition is also done in polynomial time which is why \( NTM_3 \) operates in polynomial time as well. Therefore, \( L_1L_2 \) is in NP (Closed under concatenation)!
+QED.
+
+\end{solution}
+\question[25] Define a \textit{coding} $\kappa$ to be a mapping,  $\kappa:\Sigma^*\rightarrow \Sigma^*$ (not necessarily one-to-one). For some string $x = x_1x_2\cdots x_n\in\Sigma^*$, we define $\kappa(x) = \kappa(x_1)\kappa(x_2)\cdots\kappa(x_n)$ and for a language $L\subseteq \Sigma^*$, we define $\kappa(L) = \{\kappa(x): x\in L \}$. Show that the class NP is closed under \textit{codings}. 
+\begin{solution}
+    %Question 3
+    Let \( L \) be a language in NP, and let \( \kappa: \Sigma^* \rightarrow \Sigma^* \) be a coding. By definition, there exists a nondeterministic Turing machine (NTM) \( M \) that decides \( L \) in polynomial time \( p(n) \), where \( n \) is the length of the input string.
+  
+  To show that \( \kappa(L) \) is in NP, we construct a nondeterministic Turing machine \( M' \) that decides \( \kappa(L) \) as follows:
+  
+  \begin{enumerate}
+      \item On input \( y \), \( M' \) nondeterministically guesses a string \( x \) such that \( |x| \leq |y| \).
+      \item \( M' \) computes \( \kappa(x) \) and checks if \( \kappa(x) = y \). If \( \kappa \) is computable in polynomial time, this step is also polynomial in the length of \( x \).
+      \item If \( \kappa(x) = y \), \( M' \) simulates \( M \) on \( x \).
+      \item If \( M \) accepts \( x \), then \( M' \) accepts \( y \); otherwise, \( M' \) rejects.
+  \end{enumerate}
+  
+  Since \( M \) runs in polynomial time and \( \kappa \) is computable in polynomial time, the computation of \( M' \) is polynomial with respect to the length of \( y \). Therefore, \( \kappa(L) \) is in NP, which shows that NP is closed under codings.
+  
+  \end{solution}
+\question[25] Show that 2SAT $\in$  P, where 2SAT $ = \{ \phi \mid \phi \text{ is a satisfiable 2cnf-formula}\}$. You must give a high level description of the algorithm, and show that it runs in polynomial time. \\ \textit{Hint}: A disjunctive clause $(x_1 \vee x_2) \text{ is logically equivalent to } \neg x_1 \implies x_2 \text{ or to } \neg x_2 \implies x_1$.
+\begin{solution}
+    %Question 4
+    To prove that the 2SAT problem is in P, we will show that it can be solved in polynomial time. 
+  We can show that the 2SAT is polynomial time deciadable by constructing a graph using given hint and then using path searches in the graph to check satisfiablilty.\\
+  Consider a 2 CNF formula $\phi$ with $n$ variables and $m$ clauses Then we can construct a graph $G$ with $2n$ vertices.
+  \begin{itemize}
+  \item For each variable $x_i$, we will create two vertices $x_i$ and $\neg x_i$.
+  \item For each clause $(x_i \vee x_j)$, we will add two edges $(\neg x_i \implies x_j)$ and $(\neg x_j \implies x_i)$.\\ 
+  These edges mean that if $x_i$ is false then $x_j$ must be true and vice versa.
+  \item The Graph $G$ = ($V$, $E$) has 2n vertices and almost 2m clauses so it will be constructed in polynomial time.
+  \end{itemize}
+
+  After constructing the graph $G$, we will check if there is a path from $x_i$ to $\neg x_i$ and $\neg x_i$ to $x_i$ for all $i$ (Proof is given below).
+  Because if this path exists the graph is unsatisfiable and if it doesn't exist then the graph is satisfiable. \\
+  Since the graph traversal can be done in polynomial time using algorithms like BFS or DFS which are O($|V|$ + $|E|$), we can decide the 2SAT problem in polynomial time.\\\
+  Hence 2SAT is in P.\\
+
+  The high-level description of the algorithm is as follows:
+  \begin{itemize}
+  \item Construct a graph $G$ using the given 2CNF formula $\phi$.
+  \item Check if there is a path from $x_i$ to $\neg x_i$ and $\neg x_i$ to $x_i$ for all $i$.
+  \item If there is a path from $x_i$ to $\neg x_i$ and $\neg x_i$ to $x_i$ for all $i$ then the graph is unsatisfiable.
+  \item If there is no path from $x_i$ to $\neg x_i$ and $\neg x_i$ to $x_i$ then the graph is satisfiable.
+  \item Return the result.
+  \end{itemize}
+  
+  \textbf{Claim:} If there is a path from $x_i$ to $\neg x_i$ and $\neg x_i$ to $x_i$ for all $i$ then the graph is unsatisfiable.\\
+  \textbf{Proof:} 
+  Let $P$ be a path from $x_i$ to $\neg x_i$ and $\neg x_i$ to $x_i$ for all $i$.\\
+  This implies that there exist two clauses $(x_i \vee x_i)$ and $(\neg x_i \vee \neg x_i)$ for all $i$\\
+  This can be simplified to $(x_i \land \neg x_i)$ for all $i$ which is always unsatisfiable\\
+  So, the graph is unsatisfiable.
+  \textbf{Q.E.D.}
+\end{solution}
+\end{questions}
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:
